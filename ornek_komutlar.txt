@@ -1,0 +1,73 @@
+# ============================================================
+# CNC 5 Eksen - Karışık Hareket Komutları (Sıralı + Paralel)
+# ============================================================
+#
+# EKSEN LİMİTLERİ (max step):
+#   X: 43000   Y: 200000   Z: 294000   D: 155000
+# Başlangıç: Orta nokta → X:21500  Y:100000  Z:147000  D:77500
+#
+# | = aynı anda (paralel)   |   Yeni satır = sırayla (önceki bitince)
+# ============================================================
+
+# --- 1: X ve Y birlikte aşağı yön
+X-10000,400 | Y-30000,400
+
+# --- 2: Z tek başına aşağı
+Z-50000,500
+
+# --- 3: X ile Z paralel (X geri, Z aşağı)
+X-5000,450 | Z-40000,450
+
+# --- 4: D tek başına
+D-20000,400
+
+# --- 5: Y ve D aynı anda
+Y+25000,400 | D+15000,400
+
+# --- 6: X tek başına ileri
+X+8000,500
+
+# --- 7: Üç eksen paralel (X, Y, Z)
+X-3000,450 | Y-20000,450 | Z+30000,450
+
+# --- 8: Z tek başına yukarı
+Z+20000,500
+
+# --- 9: D ve X aynı anda
+D-10000,400 | X+6000,400
+
+# --- 10: Y tek başına
+Y+25000,500
+
+# --- 11: Dört eksen aynı anda (küçük düzeltme)
+X+2000,500 | Y+5000,500 | Z-10000,500 | D+5000,500
+
+# --- 12: X ve Z sıralı değil paralel
+X-4000,400 | Z+15000,400
+
+# --- 13: D tek başına geri
+D-5000,500
+
+# --- 14: Y ve Z birlikte
+Y-15000,450 | Z-25000,450
+
+# --- 15: X tek başına
+X+5000,500
+
+# --- 16: Üç eksen (X, D, Z)
+X-3000,400 | D+8000,400 | Z+20000,400
+
+# --- 17: Y tek başına
+Y+20000,500
+
+# --- 18: Dört eksen paralel (ortaya dönüşe doğru)
+X+5500,450 | Y+15000,450 | Z-12000,450 | D-5500,450
+
+# --- 19: Sırayla ince ayar
+X+1000,500
+Y+5000,500
+Z+7000,500
+D+2500,500
+
+# --- 20: Son – dört eksen aynı anda son konuma
+X+2000,450 | Y+5000,450 | Z+3000,450 | D+2000,450

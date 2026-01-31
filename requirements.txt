@@ -1,0 +1,3 @@
+# CNC 5-Eksen Kontrol Arayüzü Gereksinimleri
+pyserial>=3.5
+
